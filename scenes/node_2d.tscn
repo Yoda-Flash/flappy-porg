@@ -1,0 +1,521 @@
+[gd_scene format=4 uid="uid://37r8a6i3tdt6"]
+
+[ext_resource type="Script" uid="uid://da66xdyab3kel" path="res://scripts/main.gd" id="1_j7wrs"]
+[ext_resource type="PackedScene" uid="uid://be24vg77q8to5" path="res://scenes/player.tscn" id="1_rnjyy"]
+[ext_resource type="Texture2D" uid="uid://f50u44s3jocx" path="res://scenes/transparent_background.png" id="2_04qyp"]
+[ext_resource type="Texture2D" uid="uid://bd15g8plbxu6x" path="res://scenes/porg.png" id="2_4vge2"]
+[ext_resource type="Script" uid="uid://d3j6uyb6nja07" path="res://scripts/player.gd" id="3_04qyp"]
+[ext_resource type="Texture2D" uid="uid://dhp2osie2qd8i" path="res://scenes/black.png" id="5_j7wrs"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dubn7"]
+texture = ExtResource("5_j7wrs")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_3m5ht"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_dubn7")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_08kqv"]
+texture = ExtResource("2_04qyp")
+texture_region_size = Vector2i(64, 64)
+1:0/0 = 0
+9:0/0 = 0
+15:0/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+13:1/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+12:2/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+0:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+9:4/0 = 0
+13:4/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+11:5/0 = 0
+15:5/0 = 0
+0:7/0 = 0
+3:7/0 = 0
+5:7/0 = 0
+9:7/0 = 0
+12:7/0 = 0
+1:8/0 = 0
+8:8/0 = 0
+12:8/0 = 0
+15:8/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_fws66"]
+tile_size = Vector2i(64, 64)
+sources/1 = SubResource("TileSetAtlasSource_08kqv")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hsdmi"]
+texture = ExtResource("2_04qyp")
+texture_region_size = Vector2i(64, 64)
+1:0/0 = 0
+9:0/0 = 0
+15:0/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+13:1/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+12:2/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+0:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+9:4/0 = 0
+13:4/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+11:5/0 = 0
+15:5/0 = 0
+0:7/0 = 0
+3:7/0 = 0
+5:7/0 = 0
+9:7/0 = 0
+12:7/0 = 0
+1:8/0 = 0
+8:8/0 = 0
+12:8/0 = 0
+15:8/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_dubn7"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_hsdmi")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3kg8w"]
+texture = ExtResource("2_04qyp")
+texture_region_size = Vector2i(64, 64)
+1:0/0 = 0
+9:0/0 = 0
+15:0/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+13:1/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+12:2/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+0:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+9:4/0 = 0
+13:4/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+11:5/0 = 0
+15:5/0 = 0
+0:7/0 = 0
+3:7/0 = 0
+5:7/0 = 0
+9:7/0 = 0
+12:7/0 = 0
+1:8/0 = 0
+8:8/0 = 0
+12:8/0 = 0
+15:8/0 = 0
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+1:3/0 = 0
+1:4/0 = 0
+1:5/0 = 0
+0:5/0 = 0
+0:3/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+2:7/0 = 0
+1:7/0 = 0
+0:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+6:8/0 = 0
+5:8/0 = 0
+4:8/0 = 0
+7:8/0 = 0
+9:8/0 = 0
+10:8/0 = 0
+11:8/0 = 0
+13:8/0 = 0
+14:8/0 = 0
+15:7/0 = 0
+14:7/0 = 0
+13:7/0 = 0
+11:7/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+10:7/0 = 0
+11:6/0 = 0
+12:6/0 = 0
+13:6/0 = 0
+14:6/0 = 0
+15:6/0 = 0
+14:5/0 = 0
+13:5/0 = 0
+12:5/0 = 0
+9:5/0 = 0
+6:5/0 = 0
+5:5/0 = 0
+10:5/0 = 0
+12:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+11:4/0 = 0
+10:4/0 = 0
+15:3/0 = 0
+14:3/0 = 0
+13:3/0 = 0
+12:3/0 = 0
+11:3/0 = 0
+10:3/0 = 0
+7:3/0 = 0
+6:3/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+15:1/0 = 0
+14:1/0 = 0
+12:1/0 = 0
+11:1/0 = 0
+10:1/0 = 0
+9:1/0 = 0
+8:1/0 = 0
+7:1/0 = 0
+6:1/0 = 0
+5:1/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_xtx0q"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_3kg8w")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xtx0q"]
+texture = ExtResource("2_04qyp")
+texture_region_size = Vector2i(64, 64)
+1:0/0 = 0
+9:0/0 = 0
+15:0/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+13:1/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+12:2/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+0:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+9:4/0 = 0
+13:4/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+11:5/0 = 0
+15:5/0 = 0
+0:7/0 = 0
+3:7/0 = 0
+5:7/0 = 0
+9:7/0 = 0
+12:7/0 = 0
+1:8/0 = 0
+8:8/0 = 0
+12:8/0 = 0
+15:8/0 = 0
+0:0/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+11:6/0 = 0
+11:7/0 = 0
+13:8/0 = 0
+14:8/0 = 0
+11:8/0 = 0
+10:8/0 = 0
+9:8/0 = 0
+7:8/0 = 0
+7:7/0 = 0
+6:7/0 = 0
+4:8/0 = 0
+3:8/0 = 0
+2:7/0 = 0
+1:7/0 = 0
+0:8/0 = 0
+2:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+4:7/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+10:7/0 = 0
+13:7/0 = 0
+14:7/0 = 0
+15:7/0 = 0
+15:6/0 = 0
+14:6/0 = 0
+13:6/0 = 0
+12:6/0 = 0
+10:5/0 = 0
+9:5/0 = 0
+6:5/0 = 0
+5:5/0 = 0
+1:5/0 = 0
+0:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+15:4/0 = 0
+14:4/0 = 0
+12:4/0 = 0
+11:4/0 = 0
+10:4/0 = 0
+8:4/0 = 0
+1:3/0 = 0
+0:3/0 = 0
+1:4/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+14:3/0 = 0
+15:3/0 = 0
+15:2/0 = 0
+14:2/0 = 0
+13:2/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+0:1/0 = 0
+5:1/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+5:0/0 = 0
+4:0/0 = 0
+3:0/0 = 0
+2:0/0 = 0
+8:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:1/0 = 0
+14:1/0 = 0
+12:1/0 = 0
+11:1/0 = 0
+10:1/0 = 0
+9:1/0 = 0
+8:1/0 = 0
+7:1/0 = 0
+6:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_08kqv"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_xtx0q")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_04qyp"]
+size = Vector2(3000, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j7wrs"]
+size = Vector2(14, 14)
+
+[node name="Node2D" type="Node2D" unique_id=934999278]
+script = ExtResource("1_j7wrs")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=137810204]
+layer = -1
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="CanvasLayer" unique_id=1952394861]
+tile_map_data = PackedByteArray("AAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAAAAAAAAAOAAEAAAAAAAAAAAAPAAEAAAAAAAAAAAAQAAEAAAAAAAAAAAARAAEAAAAAAAAAAAARAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAAAAAAAAAAARAAgAAAAAAAAAAAARAAcAAAAAAAAAAAARAAYAAAAAAAAAAAARAAUAAAAAAAAAAAARAAQAAAAAAAAAAAARAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAAQAAIAAAAAAAAAAAAQAAQAAAAAAAAAAAAQAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAYAAAAAAAAAAAAPAAQAAAAAAAAAAAAPAAMAAAAAAAAAAAAPAAIAAAAAAAAAAAAOAAIAAAAAAAAAAAAPAAUAAAAAAAAAAAAOAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAUAAAAAAAAAAAANAAQAAAAAAAAAAAANAAMAAAAAAAAAAAANAAIAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAkAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAQAAAAAAAAAAAALAAMAAAAAAAAAAAALAAIAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAIAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAMAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAIAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAQAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAIAAAAAAAAAAAAGAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAADAAcAAAAAAAAAAAACAAcAAAAAAAAAAAABAAcAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAEAAUAAAAAAAAAAAADAAUAAAAAAAAAAAACAAUAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAADAAQAAAAAAAAAAAACAAQAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAADAAIAAAAAAAAAAAACAAIAAAAAAAAAAAABAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAAFAAUAAAAAAAAAAAAEAAMAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_3m5ht")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="CanvasLayer" unique_id=1482176853]
+tile_map_data = PackedByteArray("AAACAAEAAQACAAEAAAACAAIAAQACAAIAAAACAAMAAQACAAMAAAACAAQAAQACAAQAAAACAAUAAQACAAUAAAADAAEAAQADAAEAAAADAAIAAQADAAIAAAADAAMAAQADAAMAAAADAAQAAQADAAQAAAADAAUAAQADAAUAAAAEAAEAAQAEAAEAAAAEAAIAAQAEAAIAAAAEAAMAAQAEAAMAAAAEAAQAAQAEAAQAAAAEAAUAAQAEAAUAAAAFAAEAAAAFAAEAAAAFAAIAAQAFAAIAAAAFAAMAAQAFAAMAAAAFAAQAAQAFAAQAAAAFAAUAAAAFAAUAAAA=")
+tile_set = SubResource("TileSet_fws66")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1910788339]
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(1000, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=923043264]
+tile_map_data = PackedByteArray("AAABAAAAAAABAAAAAAABAAEAAAABAAEAAAAPAAAAAAAPAAAAAAAGAAQAAAAGAAQAAAAJAAQAAAAJAAQAAAAJAAcAAAAJAAcAAAAMAAgAAAAMAAgAAAAPAAgAAAAPAAgAAAA=")
+tile_set = SubResource("TileSet_dubn7")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1901862221]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(1000, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D2" unique_id=265810957]
+tile_map_data = PackedByteArray("AAAAAAQAAAAAAAQAAAABAAgAAAABAAgAAAADAAcAAAADAAcAAAAIAAMAAAAIAAMAAAAJAAAAAAAJAAAAAAAIAAgAAAAIAAgAAAALAAcAAAAMAAcAAAAMAAQAAAANAAQAAAAMAAEAAAANAAEAAAAOAAYAAAAPAAAAAAA=")
+tile_set = SubResource("TileSet_xtx0q")
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=572815133]
+scroll_scale = Vector2(0.9, 0.9)
+repeat_size = Vector2(1000, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D3" unique_id=1169022764]
+tile_map_data = PackedByteArray("AAAHAAQAAAAHAAQAAAAIAAUAAAAIAAUAAAAHAAUAAAAHAAUAAAAFAAcAAAAFAAcAAAAAAAcAAAAAAAcAAAALAAgAAAAMAAgAAAARAAUAAAAPAAUAAAA=")
+tile_set = SubResource("TileSet_08kqv")
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=881110879]
+
+[node name="Ceiling" type="CollisionShape2D" parent="Borders" unique_id=2052784006]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_04qyp")
+
+[node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=880578417]
+position = Vector2(0, 608)
+shape = SubResource("RectangleShape2D_04qyp")
+
+[node name="Player" parent="." unique_id=835402611 instance=ExtResource("1_rnjyy")]
+position = Vector2(0, 320)
+motion_mode = 1
+script = ExtResource("3_04qyp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1729965022]
+position = Vector2(1, 2)
+shape = SubResource("RectangleShape2D_j7wrs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=204097619]
+texture = ExtResource("2_4vge2")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=772485115]
+position = Vector2(1, 2)
+offset = Vector2(300, 0)
+limit_top = 0
+limit_bottom = 640
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1677849933]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1255636024]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI" unique_id=1431902225]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "press space to jump!"
+horizontal_alignment = 1
+vertical_alignment = 1
