@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dhp2osie2qd8i" path="res://scenes/black.png" id="5_j7wrs"]
 [ext_resource type="Texture2D" uid="uid://4yfkd56jgonx" path="res://scenes/porg2.png" id="6_fws66"]
 [ext_resource type="FontFile" uid="uid://dsqvkwti6lom0" path="res://scenes/PixelifySans-VariableFont_wght.ttf" id="7_fws66"]
+[ext_resource type="AudioStream" uid="uid://dxeww80we1mdm" path="res://scenes/star wars main theme.mp3" id="12_f6ptj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dubn7"]
 texture = ExtResource("5_j7wrs")
@@ -478,11 +479,11 @@ tile_set = SubResource("TileSet_08kqv")
 [node name="Borders" type="StaticBody2D" parent="." unique_id=881110879]
 
 [node name="Ceiling" type="CollisionShape2D" parent="Borders" unique_id=2052784006]
-position = Vector2(0, 32)
+position = Vector2(0, 8)
 shape = SubResource("RectangleShape2D_04qyp")
 
 [node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=880578417]
-position = Vector2(0, 608)
+position = Vector2(0, 632)
 shape = SubResource("RectangleShape2D_04qyp")
 
 [node name="Player" parent="." unique_id=835402611 instance=ExtResource("1_rnjyy")]
@@ -527,3 +528,6 @@ theme_override_font_sizes/font_size = 32
 text = "press space to jump!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2123056081]
+stream = ExtResource("12_f6ptj")

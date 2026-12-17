@@ -43,6 +43,8 @@ func _process(delta: float) -> void:
 	#hide the "press space" message as soon as santa takes off (NEW)
 	if player.started and not game_over:
 		message_label.hide()
+		if not $AudioStreamPlayer.playing:
+			$AudioStreamPlayer.play()
 
 	#keep creating asteroids until we've got enough in front of santa
 	while next_asteroid_x < player.position.x + SPAWN_AHEAD:
@@ -57,6 +59,8 @@ func _process(delta: float) -> void:
 	#press space to try again once we've crashed (NEW)
 	if can_restart and Input.is_action_just_pressed("Jump"):
 		get_tree().reload_current_scene()
+		if not $AudioStreamPlayer.playing:
+			$AudioStreamPlayer.play()
 
 func spawn_asteroids(x: float) -> void:
 	var asteroids = asteroids_scene.instantiate()
@@ -67,6 +71,7 @@ func spawn_asteroids(x: float) -> void:
 	if !top_body.name.begins_with("StarDestroyer"):
 		SPACING = 450
 		top_body.rotation = rng.randf_range(0.0, TAU)
+		top.position = Vector2(0, -96)
 		top.position = Vector2(0, -min(214, randf_range(544-320, 96)))
 	else: 
 		SPACING = 900
