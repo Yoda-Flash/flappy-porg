@@ -1,10 +1,6 @@
 [gd_scene format=3 uid="uid://bw1as0icyljl8"]
 
 [ext_resource type="Script" uid="uid://bf571p8y7klnv" path="res://scripts/asteroids.gd" id="1_46dfx"]
-[ext_resource type="Texture2D" uid="uid://b5sumt2f4ijl6" path="res://scenes/asteroid.png" id="2_72i4m"]
-
-[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_17ybg"]
-points = PackedVector2Array(14, 45, -28, 34, -43, -4, -7, -43, 43, -48, 69, -7)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_405t2"]
 size = Vector2(10, 200)
@@ -12,29 +8,13 @@ size = Vector2(10, 200)
 [node name="Node2D" type="Node2D" unique_id=1568486213]
 script = ExtResource("1_46dfx")
 
-[node name="Top" type="StaticBody2D" parent="." unique_id=48702393]
-position = Vector2(0, -310)
+[node name="TopMarker" type="Marker2D" parent="." unique_id=1519056898]
 
-[node name="Sprite2D" type="Sprite2D" parent="Top" unique_id=709781040]
-texture = ExtResource("2_72i4m")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Top" unique_id=655640281]
-position = Vector2(-13, 13)
-shape = SubResource("ConvexPolygonShape2D_17ybg")
-
-[node name="Bottom" type="StaticBody2D" parent="." unique_id=126373510]
-position = Vector2(0, 310)
-
-[node name="Sprite2D" type="Sprite2D" parent="Bottom" unique_id=155712169]
-texture = ExtResource("2_72i4m")
-flip_v = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom" unique_id=220441218]
-position = Vector2(-18, -14)
-shape = SubResource("ConvexPolygonShape2D_17ybg")
+[node name="BottomMarker" type="Marker2D" parent="." unique_id=142181336]
 
 [node name="ScoreZone" type="Area2D" parent="." unique_id=647327828]
-script = ExtResource("1_46dfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=1832634240]
 shape = SubResource("RectangleShape2D_405t2")
+
+[connection signal="body_entered" from="ScoreZone" to="." method="_on_score_zone_body_entered"]

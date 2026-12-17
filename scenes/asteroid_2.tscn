@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://35ya1hppmtbq"]
+
+[ext_resource type="Texture2D" uid="uid://ct8614okfki0k" path="res://scenes/asteroid2.png" id="1_e6cmj"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_ddlov"]
+points = PackedVector2Array(16, -28, -15, -47, -49, -6, -34, 35, -8, 35, -5, 51, 8, 41, 37, 44, 61, 1, 33, -38)
+
+[node name="Asteroid2" type="StaticBody2D" unique_id=201799615]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=946885193]
+texture = ExtResource("1_e6cmj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1791017975]
+position = Vector2(-2, 2)
+shape = SubResource("ConvexPolygonShape2D_ddlov")

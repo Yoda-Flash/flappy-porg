@@ -1,9 +1,13 @@
 extends Node
 
+@export var asteroid_variants: Array[PackedScene]
+const spawn_weights = [15.0, 12.0, 10.0, 1.0]
+var rng := RandomNumberGenerator.new()
+
 const asteroids_scene = preload("res://scenes/asteroids.tscn")
 #loading our asteroids scene so we can make copies of it
 
-const SPACING = 450.0
+var SPACING = 450.0
 #how far apart each pair of asteroids is
 
 const SPAWN_AHEAD = 1500.0
@@ -57,6 +61,29 @@ func _process(delta: float) -> void:
 func spawn_asteroids(x: float) -> void:
 	var asteroids = asteroids_scene.instantiate()
 	asteroids.position = Vector2(x, randf_range(GAP_Y_MIN, GAP_Y_MAX))
+	
+	var top = asteroids.get_node("TopMarker")
+	var top_body := asteroid_variants[rng.rand_weighted(spawn_weights)].instantiate() as StaticBody2D
+	if !top_body.name.begins_with("StarDestroyer"):
+		SPACING = 450
+		top_body.rotation = rng.randf_range(0.0, TAU)
+		top.position = Vector2(0, -min(214, randf_range(544-320, 96)))
+	else: 
+		SPACING = 900
+		top.position = Vector2(128, -randf_range(192, 160))
+	top.add_child(top_body)
+	
+	var bottom = asteroids.get_node("BottomMarker")
+	var bottom_body := asteroid_variants[rng.rand_weighted(spawn_weights)].instantiate() as StaticBody2D
+	if !bottom_body.name.begins_with("StarDestroyer"):
+		SPACING = 450
+		bottom_body.rotation = rng.randf_range(0.0, TAU)
+		bottom.position = Vector2(0, min(214, randf_range(544-320, 96)))
+	else: 
+		SPACING = 900
+		bottom.position = Vector2(128, randf_range(192, 160))
+	bottom.add_child(bottom_body)
+	
 	#randf_range picks a random decimal number between the two we give it
 	asteroids.scored.connect(_on_scored) #NEW
 	add_child(asteroids)

@@ -17,6 +17,9 @@ var started = false
 
 var alive = true
 
+const NORMAL_SPRITE = preload("res://scenes/porg2.png")
+const FLAPPING_SPRITE = preload("res://scenes/porg.png")
+
 func _physics_process(delta: float) -> void:
 	if not alive:
 		return
@@ -26,7 +29,12 @@ func _physics_process(delta: float) -> void:
 		velocity.y = FLAP_STRENGTH
 		started = true
 		#we SET the y velocity here instead of adding to it, so all of the jumps seem the same
-
+	
+	if velocity.y < 0:
+		$Sprite2D.texture = FLAPPING_SPRITE
+	else:		
+		$Sprite2D.texture = NORMAL_SPRITE
+		
 	if not started:
 		return
 

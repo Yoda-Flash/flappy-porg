@@ -3,9 +3,14 @@
 [ext_resource type="Script" uid="uid://da66xdyab3kel" path="res://scripts/main.gd" id="1_j7wrs"]
 [ext_resource type="PackedScene" uid="uid://be24vg77q8to5" path="res://scenes/player.tscn" id="1_rnjyy"]
 [ext_resource type="Texture2D" uid="uid://f50u44s3jocx" path="res://scenes/transparent_background.png" id="2_04qyp"]
-[ext_resource type="Texture2D" uid="uid://bd15g8plbxu6x" path="res://scenes/porg.png" id="2_4vge2"]
+[ext_resource type="PackedScene" uid="uid://bsv3vvraff57a" path="res://scenes/asteroid_1.tscn" id="2_08kqv"]
 [ext_resource type="Script" uid="uid://d3j6uyb6nja07" path="res://scripts/player.gd" id="3_04qyp"]
+[ext_resource type="PackedScene" uid="uid://35ya1hppmtbq" path="res://scenes/asteroid_2.tscn" id="3_f6ptj"]
+[ext_resource type="PackedScene" uid="uid://bospuq7a3hin4" path="res://scenes/asteroid_3.tscn" id="4_hsdmi"]
+[ext_resource type="PackedScene" uid="uid://gkysiqb4c7wj" path="res://scenes/star_destroyer.tscn" id="5_ifa78"]
 [ext_resource type="Texture2D" uid="uid://dhp2osie2qd8i" path="res://scenes/black.png" id="5_j7wrs"]
+[ext_resource type="Texture2D" uid="uid://4yfkd56jgonx" path="res://scenes/porg2.png" id="6_fws66"]
+[ext_resource type="FontFile" uid="uid://dsqvkwti6lom0" path="res://scenes/PixelifySans-VariableFont_wght.ttf" id="7_fws66"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dubn7"]
 texture = ExtResource("5_j7wrs")
@@ -425,11 +430,12 @@ sources/0 = SubResource("TileSetAtlasSource_xtx0q")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04qyp"]
 size = Vector2(3000, 64)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_j7wrs"]
-size = Vector2(14, 14)
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_tnxac"]
+points = PackedVector2Array(-9, -5, 9, -17, 16, -16, 21, -11, 9, 3, 2, 12, -14, 12, -25, 5, -16, 1)
 
 [node name="Node2D" type="Node2D" unique_id=934999278]
 script = ExtResource("1_j7wrs")
+asteroid_variants = Array[PackedScene]([ExtResource("2_08kqv"), ExtResource("3_f6ptj"), ExtResource("4_hsdmi"), ExtResource("5_ifa78")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=137810204]
 layer = -1
@@ -443,7 +449,7 @@ tile_map_data = PackedByteArray("AAACAAEAAQACAAEAAAACAAIAAQACAAIAAAACAAMAAQACAAM
 tile_set = SubResource("TileSet_fws66")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1910788339]
-scroll_scale = Vector2(0.2, 0.2)
+scroll_scale = Vector2(0.1, 0.1)
 repeat_size = Vector2(1000, 0)
 repeat_times = 3
 
@@ -452,7 +458,7 @@ tile_map_data = PackedByteArray("AAABAAAAAAABAAAAAAABAAEAAAABAAEAAAAPAAAAAAAPAAA
 tile_set = SubResource("TileSet_dubn7")
 
 [node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1901862221]
-scroll_scale = Vector2(0.5, 0.5)
+scroll_scale = Vector2(0.4, 0.4)
 repeat_size = Vector2(1000, 0)
 repeat_times = 3
 
@@ -461,7 +467,7 @@ tile_map_data = PackedByteArray("AAAAAAQAAAAAAAQAAAABAAgAAAABAAgAAAADAAcAAAADAAc
 tile_set = SubResource("TileSet_xtx0q")
 
 [node name="Parallax2D3" type="Parallax2D" parent="." unique_id=572815133]
-scroll_scale = Vector2(0.9, 0.9)
+scroll_scale = Vector2(0.7, 0.7)
 repeat_size = Vector2(1000, 0)
 repeat_times = 3
 
@@ -484,12 +490,12 @@ position = Vector2(0, 320)
 motion_mode = 1
 script = ExtResource("3_04qyp")
 
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=204097619]
+texture = ExtResource("6_fws66")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1729965022]
 position = Vector2(1, 2)
-shape = SubResource("RectangleShape2D_j7wrs")
-
-[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=204097619]
-texture = ExtResource("2_4vge2")
+shape = SubResource("ConvexPolygonShape2D_tnxac")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=772485115]
 position = Vector2(1, 2)
@@ -505,6 +511,7 @@ anchor_right = 1.0
 offset_top = 70.0
 offset_bottom = 137.0
 grow_horizontal = 2
+theme_override_fonts/font = ExtResource("7_fws66")
 theme_override_font_sizes/font_size = 48
 text = "0"
 horizontal_alignment = 1
@@ -515,6 +522,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_fws66")
 theme_override_font_sizes/font_size = 32
 text = "press space to jump!"
 horizontal_alignment = 1
